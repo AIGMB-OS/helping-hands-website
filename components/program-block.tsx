@@ -1,8 +1,24 @@
 import { TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { Note } from "@/components/note";
 import { FittedPhoto } from "@/components/remote-image";
 import { Badge } from "@/components/ui/badge";
-import type { Program } from "@/lib/programs";
+import type { Program, ProgramInquiry } from "@/lib/programs";
+
+function InquiryButtons({ actions }: { actions: ProgramInquiry[] }) {
+  return (
+    <div className="mt-3 flex flex-wrap items-end gap-3">
+      {actions.map((action) => (
+        <div key={action.button} className="flex flex-col gap-1">
+          {action.caption ? (
+            <span className="text-xs font-semibold text-muted-foreground">{action.caption}</span>
+          ) : null}
+          <OpenAskAggyButton button={action.button}>{action.label}</OpenAskAggyButton>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function ProgramBlock({ program }: { program: Program }) {
   return (
@@ -26,7 +42,7 @@ export function ProgramBlock({ program }: { program: Program }) {
             </ul>
           ) : null}
           {program.contacts ? (
-            <ul className="mt-5 space-y-1">
+            <ul className="mt-5 space-y-3">
               {program.contacts.map((contact) => (
                 <li key={contact.label}>
                   {contact.href ? (
@@ -34,10 +50,14 @@ export function ProgramBlock({ program }: { program: Program }) {
                   ) : (
                     contact.label
                   )}
+                  {contact.inquiry ? (
+                    <InquiryButtons actions={[contact.inquiry]} />
+                  ) : null}
                 </li>
               ))}
             </ul>
           ) : null}
+          {program.inquiries ? <InquiryButtons actions={program.inquiries} /> : null}
           {program.links ? (
             <ul className="mt-4 space-y-1">
               {program.links.map((link) => (

@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const exploreFooter = [
+  { href: "/", label: "Home" },
   { href: "/who-we-are", label: "Who We Are" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/get-involved", label: "Get Involved" },

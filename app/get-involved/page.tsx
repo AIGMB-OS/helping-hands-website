@@ -1,10 +1,11 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { MonthCalendar } from "@/components/month-calendar";
 import { MonthlyFeaturedFlyers } from "@/components/monthly-featured-flyers";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { FittedPhoto } from "@/components/remote-image";
 import { VolunteerInterestFilter } from "@/components/volunteer-interest-filter";
-import { hhEmail } from "@/lib/facts";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { programs } from "@/lib/programs";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -50,24 +51,31 @@ export default function GetInvolvedPage() {
           ) : null}
           <p className="max-w-3xl leading-relaxed">
             First Thursday Lunch is prepared and sold on the first Thursday of each month,
-            September–May. Proceeds help local children and families. Volunteer shifts:
-            Wednesday before lunch at 9:00 a.m. in the FLC to pick chicken; Thursday
-            11:00 a.m.–1:00 p.m. to serve and clean up. Contact{" "}
-            <TextLink href="mailto:denzilmbell@gmail.com">denzilmbell@gmail.com</TextLink>.
-            Desserts:{" "}
-            <TextLink href="mailto:wendi.sweet@denverumc.org">wendi.sweet@denverumc.org</TextLink>
-            .
+            September–May. Proceeds help local children and families. This is a recurring
+            opportunity. Volunteer shifts: Wednesday before lunch at 9:00 a.m. in the FLC
+            to pick chicken; Thursday 11:00 a.m.–1:00 p.m. to serve and clean up. Leads:
+            Denzil Bell for serving, Wendi Sweet for desserts. Pie orders stay with Beth
+            Bynum at the church office.
           </p>
-          <ButtonLink href="/programs#first-thursday" variant="outline">
-            Menu, prices, and pie orders
-          </ButtonLink>
+          <div className="flex flex-wrap gap-3">
+            <OpenAskAggyButton button={askAggyActions.lunch}>How Do I Sign Up?</OpenAskAggyButton>
+            <OpenAskAggyButton button={askAggyActions.lunchDesserts}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
+            <ButtonLink href="/programs#first-thursday" variant="outline">
+              Menu, prices, and pie orders
+            </ButtonLink>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            The first button is serving and cleanup. The second is dessert donations.
+          </p>
         </section>
 
         <section id="volunteer" className="scroll-mt-28 space-y-6 border-t border-border pt-10">
           <h2 className="section-title">Find a volunteer opportunity</h2>
           <p className="max-w-2xl text-sm leading-relaxed">
-            Filter by interest. Every listing uses published ministry contacts or signup
-            links.
+            Filter by interest. Each card uses the published description. Sign-up buttons
+            open Ask Aggy for that opportunity. Published signup links stay on the card.
           </p>
           <VolunteerInterestFilter />
           <ButtonLink href="/volunteer" variant="outline">
@@ -84,7 +92,17 @@ export default function GetInvolvedPage() {
             Our annual golf tournament supports ministries and fellowship. Save the date:
             Monday, April 26, 2027, 11:00 a.m.–6:00 p.m.
           </p>
+          <p className="max-w-3xl text-sm leading-relaxed">
+            One-time event. Volunteer duties, the course, registration, and sponsorship
+            levels are not published. The 2026 tournament was April 27.
+          </p>
           <div className="flex flex-wrap gap-3">
+            <OpenAskAggyButton button={askAggyActions.golfVolunteer}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
+            <OpenAskAggyButton button={askAggyActions.golfSponsor}>
+              Become a Sponsor
+            </OpenAskAggyButton>
             <ButtonLink href="https://www.denverumc.org/events/golf-tournament/2027-04-26">
               Event page
             </ButtonLink>
@@ -163,13 +181,18 @@ export default function GetInvolvedPage() {
         <section id="spiritual-gifts" className="scroll-mt-28 space-y-4 border-t border-border pt-10">
           <h2 className="section-title">Connect your gifts with service</h2>
           <p className="max-w-3xl leading-relaxed">
-            Attend the first-Monday meeting or email{" "}
-            <TextLink href={`mailto:${hhEmail}`}>{hhEmail}</TextLink> to talk with a ministry
-            lead about how you would like to serve.
+            This is a recurring way to serve. Duties beyond talking with a ministry lead
+            are not published. Attend the first-Monday meeting or send a message to the
+            team about how you would like to serve.
           </p>
-          <ButtonLink href="/who-we-are#meeting" variant="outline">
-            Monthly meeting
-          </ButtonLink>
+          <div className="flex flex-wrap gap-3">
+            <OpenAskAggyButton button={askAggyActions.spiritual}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
+            <ButtonLink href="/who-we-are#meeting" variant="outline">
+              Monthly meeting
+            </ButtonLink>
+          </div>
         </section>
 
         <section className="border-t border-border pt-10">

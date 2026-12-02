@@ -1,9 +1,14 @@
+import { askAggyActions } from "@/lib/ask-aggy-actions";
+
 export type ProgramLink = { label: string; href: string };
 
 export type ProgramContact = {
   label: string;
   href?: string;
+  inquiry?: { label: string; button: string };
 };
+
+export type ProgramInquiry = { label: string; button: string; caption?: string };
 
 export type ProgramFigure = { src: string; alt: string };
 
@@ -18,6 +23,7 @@ export type Program = {
   paragraphs: string[];
   schedule?: string[];
   contacts?: ProgramContact[];
+  inquiries?: ProgramInquiry[];
   links?: ProgramLink[];
   notes?: string[];
   figures?: ProgramFigure[];
@@ -73,9 +79,12 @@ export const programs: Program[] = [
     ],
     contacts: [
       {
-        label: "Darlene Melton, marvinjmelton@bellsouth.net",
-        href: "mailto:marvinjmelton@bellsouth.net",
+        label: "Darlene Melton",
+        inquiry: { label: "Volunteer for This Program", button: askAggyActions.pantry },
       },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.pantryQuestion },
     ],
   },
   {
@@ -92,8 +101,14 @@ export const programs: Program[] = [
       "This is not a public walk-up pantry.",
     ],
     contacts: [
-      { label: "Julie Doss, julieadoss@gmail.com", href: "mailto:julieadoss@gmail.com" },
-      { label: "Jamie Sidler, jsidler07@hotmail.com", href: "mailto:jsidler07@hotmail.com" },
+      {
+        label: "Julie Doss",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.backpacks },
+      },
+      { label: "Jamie Sidler" },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.backpacksQuestion },
     ],
     links: [
       {
@@ -123,12 +138,16 @@ export const programs: Program[] = [
     ],
     contacts: [
       {
-        label: "Carol, outreach@denverumc.org, including notice of upcoming garden opportunities",
+        label: "Carol. Upcoming garden notices also use the church outreach mailbox, outreach@denverumc.org.",
         href: "mailto:outreach@denverumc.org",
       },
     ],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.garden },
+      { label: "Ask a Question", button: askAggyActions.gardenQuestion },
+    ],
     notes: [
-      "Garden questions use outreach@denverumc.org. Christmas stocking items use carol.brown@denverumc.org.",
+      "Christmas stocking items: Carol Brown.",
       "The October newsletter invites people to a Community Garden workday at Denver United Methodist Church on October 24 at 8:00 a.m.",
     ],
   },
@@ -143,11 +162,10 @@ export const programs: Program[] = [
     paragraphs: [
       "The Asbury Resource Center offers free, like-new clothing, socks, underwear, and shoes to any child in Lincoln County needing these items. Most are referred through school counselors and social workers or Sunrise Resource outreach. Volunteers sort donations and assist families when shopping.",
     ],
-    contacts: [
-      {
-        label: "Leslie Barlowe, lesliebarlowe@gmail.com",
-        href: "mailto:lesliebarlowe@gmail.com",
-      },
+    contacts: [{ label: "Leslie Barlowe" }],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.asbury },
+      { label: "Ask a Question", button: askAggyActions.asburyQuestion },
     ],
     notes: [
       "The October newsletter lists a school shopping day on November 3 and a Sunrise shopping day on November 7, both 9:00 a.m.–2:30 p.m. It asks for volunteers at those events and every Tuesday 10:00 a.m.–3:00 p.m. to sort clothing, and says funds for new socks and underwear are always needed.",
@@ -168,14 +186,23 @@ export const programs: Program[] = [
       "To donate, email faf@denverumc.org and attach a picture if possible, or call (704) 269-2875.",
     ],
     schedule: [
-      "Sorting: Tuesdays 10:00 a.m.–noon. Contact Dale Webster at faf@denverumc.org.",
-      "Moving team, to be notified of pickups and deliveries: Dennis Lee, lkndawg@yahoo.com.",
+      "Sorting: Tuesdays 10:00 a.m.–noon. Sorting lead: Dale Webster.",
+      "Moving team, to be notified of pickups and deliveries: Dennis Lee.",
     ],
     contacts: [
       { label: "Donations, faf@denverumc.org", href: "mailto:faf@denverumc.org" },
       { label: "Donations phone, (704) 269-2875", href: "tel:+17042692875" },
-      { label: "Dale Webster, sorting, faf@denverumc.org", href: "mailto:faf@denverumc.org" },
-      { label: "Dennis Lee, moving team, lkndawg@yahoo.com", href: "mailto:lkndawg@yahoo.com" },
+      {
+        label: "Dale Webster, sorting",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.fafSort },
+      },
+      {
+        label: "Dennis Lee, moving team",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.fafMove },
+      },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.fafQuestion },
     ],
     notes: [
       "Sorting is Tuesdays 10:00 a.m.–noon. The October newsletter also says Mission Depot is open Tuesdays 9:00–11:00 a.m., or by appointment, and that sorting is 9:00–11:00 a.m.",
@@ -225,18 +252,18 @@ export const programs: Program[] = [
       "The Birdies group is a partnership between Helping Hands and the Lincoln County Schools social workers to fill the needs of children in local schools. They provide lice kits, and caps and gowns for students whose families would be burdened by the added expenses. They provide 100 filled Christmas stockings for middle and high school students chosen by those social workers, and address other family needs that are identified by these Birdies.",
       "This program is funded through the First Thursday Lunch fundraiser. Requests go through the school social workers.",
     ],
-    contacts: [
+    contacts: [{ label: "Carol Brown" }],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.birdies, caption: "Birdies" },
       {
-        label: "Carol Brown, outreach@denverumc.org",
-        href: "mailto:outreach@denverumc.org",
+        label: "How Do I Sign Up?",
+        button: askAggyActions.stockings,
+        caption: "Christmas stockings",
       },
-      {
-        label: "Christmas stockings: carol.brown@denverumc.org",
-        href: "mailto:carol.brown@denverumc.org",
-      },
+      { label: "Ask a Question", button: askAggyActions.birdiesQuestion },
     ],
     notes: [
-      "The October newsletter says: “We are filling 100 Christmas Stocking for local Middle and High School Students! Email carol.brown@denverumc.org if you or a group you are a part of are interested in providing 50 or 100 of specific items.”",
+      "The October newsletter says they are filling 100 Christmas stockings for local middle and high school students, and asks a person or group to provide 50 or 100 of specific items. Contact Carol Brown.",
     ],
   },
   {
@@ -248,20 +275,26 @@ export const programs: Program[] = [
     detailImage: `${card}/2026/01/28/15/49/50/54ce8ffc-b7b5-4a8a-91a4-ef5bfc9c5f77/School-Mentoring.jpg`,
     group: "families",
     paragraphs: [
-      "Rock Springs: Mentoring involves pairing specific children with nurturing adults who guide them in making good decisions and handling difficult situations. Mentors and students meet weekly. The relationships lead to improved grades, social skills, and self-worth for students. Contact Mary Repko, repkomary@gmail.com.",
-      "Asbury Academy: An alternative school where volunteers mentor, tutor, and teach job skills to middle and high school students and make facility improvements. Contact Christina Sutton, christinasuttontransition@gmail.com.",
-      "Battleground Elementary: Focused on increasing reading levels for students reading below grade level. Contact Bob Smith, bobs709356@gmail.com, for information or to volunteer.",
+      "Rock Springs: Mentoring involves pairing specific children with nurturing adults who guide them in making good decisions and handling difficult situations. Mentors and students meet weekly. The relationships lead to improved grades, social skills, and self-worth for students. Contact Mary Repko.",
+      "Asbury Academy: An alternative school where volunteers mentor, tutor, and teach job skills to middle and high school students and make facility improvements. Contact Christina Sutton.",
+      "Battleground Elementary: Focused on increasing reading levels for students reading below grade level. Contact Bob Smith for information or to volunteer.",
     ],
     contacts: [
-      { label: "Mary Repko, Rock Springs, repkomary@gmail.com", href: "mailto:repkomary@gmail.com" },
       {
-        label: "Christina Sutton, Asbury Academy, christinasuttontransition@gmail.com",
-        href: "mailto:christinasuttontransition@gmail.com",
+        label: "Mary Repko, Rock Springs",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.mentoringRs },
       },
       {
-        label: "Bob Smith, Battleground Elementary, bobs709356@gmail.com",
-        href: "mailto:bobs709356@gmail.com",
+        label: "Christina Sutton, Asbury Academy",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.mentoringAsbury },
       },
+      {
+        label: "Bob Smith, Battleground Elementary",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.mentoringBg },
+      },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.mentoringQuestion },
     ],
     figures: [
       {
@@ -364,7 +397,7 @@ export const programs: Program[] = [
       "Fostering Grace. Rooted in the heart of Lincoln County, North Carolina, Fostering Grace envisions a community where every foster, kinship, adoptive, and reunified family is strengthened by the love of Christ. It describes meeting practical needs, encouragement, prayer, and support.",
       "Child Advocacy Center. A comfortable, safe, child-friendly place where young victims of abuse and neglect and their families come to have a forensic interview and receive referrals for additional services. Volunteers are needed for fundraising events and for monetary and in-kind donations. We partner with the CAC to provide Christmas gifts for these children. Contact Sue Gauthier, sgauthier@cac-lincolncounty.org.",
       "Sipe’s Orchard Home. Sipe’s Orchard Home aims to empower young individuals on their journey to a brighter future in a stable and supportive environment.",
-      "Guardian ad Litem. The Lincoln County Guardian ad Litem program recruits and trains volunteers to advocate for and be the voice of a child in District Court cases involving abuse and neglect. Contact Lilly Fostvedt, lfostvedt@yahoo.com.",
+      "Guardian ad Litem. The Lincoln County Guardian ad Litem program recruits and trains volunteers to advocate for and be the voice of a child in District Court cases involving abuse and neglect. Contact Lilly Fostvedt.",
     ],
     contacts: [
       {
@@ -374,10 +407,11 @@ export const programs: Program[] = [
       {
         label: "Sue Gauthier, Child Advocacy Center, sgauthier@cac-lincolncounty.org",
         href: "mailto:sgauthier@cac-lincolncounty.org",
+        inquiry: { label: "Ask a Question", button: askAggyActions.cac },
       },
       {
-        label: "Lilly Fostvedt, Guardian ad Litem, lfostvedt@yahoo.com",
-        href: "mailto:lfostvedt@yahoo.com",
+        label: "Lilly Fostvedt, Guardian ad Litem",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.gal },
       },
     ],
     links: [
@@ -448,9 +482,12 @@ export const programs: Program[] = [
     ],
     contacts: [
       {
-        label: "Wally Mlynarski, wzm.fish@gmail.com",
-        href: "mailto:wzm.fish@gmail.com",
+        label: "Wally Mlynarski",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.building },
       },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.buildingQuestion },
     ],
     notes: [
       "The October newsletter says the team removed a metal ramp in September and had work scheduled for a Thursday.",
@@ -471,8 +508,8 @@ export const programs: Program[] = [
     schedule: ["Mondays, 9:00 a.m.–noon."],
     contacts: [
       {
-        label: "Wanda Reynolds, wandareynolds@gmail.com",
-        href: "mailto:wandareynolds@gmail.com",
+        label: "Wanda Reynolds",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.sewing },
       },
     ],
   },
@@ -495,10 +532,13 @@ export const programs: Program[] = [
     ],
     contacts: [
       {
-        label: "Shawn Eudy, shawnwyatteudy52@gmail.com",
-        href: "mailto:shawnwyatteudy52@gmail.com",
+        label: "Shawn Eudy",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.prayer },
       },
-      { label: "Carla Freeman, freecef@aol.com", href: "mailto:freecef@aol.com" },
+      { label: "Carla Freeman" },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.prayerQuestion },
     ],
     links: [
       {
@@ -521,13 +561,10 @@ export const programs: Program[] = [
     group: "care",
     paragraphs: [
       "After years of supporting the residents of Lakewood Care Center, we realized that Lakewood Care Center had one community TV for all residents to share. We purchased TVs, mounted them to the walls, negotiated a contract with DirecTV, and sought sponsors to fund a year's service for the room of every resident who was cognitively and/or physically able to manipulate the remote control. This program continues thanks to the kind hearts and generosity of these sponsors.",
-      "To sponsor TV service for a room: helpinghandsdenvernc@gmail.com.",
+      "To sponsor TV service for a room, use Become a Sponsor.",
     ],
-    contacts: [
-      {
-        label: "helpinghandsdenvernc@gmail.com",
-        href: "mailto:helpinghandsdenvernc@gmail.com",
-      },
+    inquiries: [
+      { label: "Become a Sponsor", button: askAggyActions.lakewood },
     ],
     notes: [
       "The October newsletter says service for all 13 TVs is $200 a month.",
@@ -545,17 +582,15 @@ export const programs: Program[] = [
       "Our annual Rake 'n Run is in partnership with East Lincoln Christian Ministries. Volunteers rake and remove leaves for those who would have a difficult time accomplishing the task without help. All ages are encouraged to participate.",
     ],
     notes: [
-      "The signup form is titled Rake 'n Run (2025). It says: Join us Saturday, November 22nd, meet at 9:00 a.m. in the parking lot behind the Community Garden, bring family, friends, rakes, blowers and gas, trucks, leaf bags, and water. Contact Rich Benson, richjuliebenson@gmail.com. The event will be cancelled if the weather does not permit raking.",
+      "The signup form is titled Rake 'n Run (2025). It says: Join us Saturday, November 22nd, meet at 9:00 a.m. in the parking lot behind the Community Garden, bring family, friends, rakes, blowers and gas, trucks, leaf bags, and water. Contact Rich Benson. The event will be cancelled if the weather does not permit raking.",
       "November 22, 2025 has passed.",
     ],
     links: [
       { label: "Rake 'n Run (2025) form", href: "https://forms.ministryforms.net/viewForm.aspx?formid=c0d0ff66-46d2-45e6-a3bd-a75e70d8ec48" },
     ],
-    contacts: [
-      {
-        label: "Rich Benson, 2025 form: richjuliebenson@gmail.com",
-        href: "mailto:richjuliebenson@gmail.com",
-      },
+    contacts: [{ label: "Rich Benson, named on the 2025 form" }],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.rake },
     ],
   },
   {
@@ -691,6 +726,9 @@ export const programs: Program[] = [
         href: "https://www.facebook.com/Unitedmethodistfriends",
       },
     ],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.missional },
+    ],
     notes: [
       "The October newsletter lists a Missional Network Family Fun Day on October 24 at Rock Springs Campground, 11:00–2:00.",
     ],
@@ -717,16 +755,22 @@ export const programs: Program[] = [
       "Wednesday before the lunch, 9:00 a.m., in the FLC, to pick chicken.",
     ],
     contacts: [
-      { label: "Denzil Bell, denzilmbell@gmail.com", href: "mailto:denzilmbell@gmail.com" },
       {
-        label: "Wendi Sweet, desserts, wendi.sweet@denverumc.org",
-        href: "mailto:wendi.sweet@denverumc.org",
+        label: "Denzil Bell",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.lunch },
+      },
+      {
+        label: "Wendi Sweet, desserts",
+        inquiry: { label: "How Do I Sign Up?", button: askAggyActions.lunchDesserts },
       },
       {
         label: "Beth Bynum, pie orders, receptionist@denverumc.org",
         href: "mailto:receptionist@denverumc.org",
       },
       { label: "Church office, 704-483-1601", href: "tel:+17044831601" },
+    ],
+    inquiries: [
+      { label: "Ask a Question", button: askAggyActions.lunchQuestion },
     ],
     links: [
       {
@@ -753,6 +797,10 @@ export const programs: Program[] = [
       "The next date is Monday, April 26, 2027, 11:00 a.m.–6:00 p.m. Save the Date.",
     ],
     schedule: ["Monday, April 26, 2027, 11:00 a.m.–6:00 p.m. Save the Date."],
+    inquiries: [
+      { label: "How Do I Sign Up?", button: askAggyActions.golfVolunteer },
+      { label: "Become a Sponsor", button: askAggyActions.golfSponsor },
+    ],
     links: [
       {
         label: "2026 tournament pictures on Facebook",

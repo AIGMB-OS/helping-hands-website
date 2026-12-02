@@ -8,6 +8,7 @@ import {
 import Link from "next/link";
 
 const exploreLinks = [
+  { href: "/", label: "Home" },
   { href: "/who-we-are", label: "Who We Are" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/get-involved", label: "Get Involved" },

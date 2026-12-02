@@ -1,6 +1,7 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
-import { programs, type Program } from "@/lib/programs";
+import { programs, type Program, type ProgramInquiry } from "@/lib/programs";
 
 const accessCopy: Record<string, string[]> = {
   asbury: [
@@ -10,6 +11,21 @@ const accessCopy: Record<string, string[]> = {
     "Tuesday sorting is published as 10:00 a.m.–noon and as 9:00–11:00 a.m. Mission Depot is open Tuesdays 9:00–11:00 a.m., or by appointment.",
   ],
 };
+
+function InquiryButtons({ actions }: { actions: ProgramInquiry[] }) {
+  return (
+    <div className="flex flex-wrap items-end gap-3">
+      {actions.map((action) => (
+        <div key={action.button} className="flex flex-col gap-1">
+          {action.caption ? (
+            <span className="text-xs font-semibold text-muted-foreground">{action.caption}</span>
+          ) : null}
+          <OpenAskAggyButton button={action.button}>{action.label}</OpenAskAggyButton>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function MinistryPage({ slug }: { slug: string }) {
   const program = programs.find((item) => item.slug === slug);
@@ -41,7 +57,7 @@ export function MinistryPage({ slug }: { slug: string }) {
         {program.contacts && program.contacts.length > 0 ? (
           <section className="space-y-3">
             <h2 className="section-title">Contact</h2>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {program.contacts.map((contact) => (
                 <li key={contact.label}>
                   {contact.href ? (
@@ -49,11 +65,16 @@ export function MinistryPage({ slug }: { slug: string }) {
                   ) : (
                     contact.label
                   )}
+                  {contact.inquiry ? (
+                    <InquiryButtons actions={[contact.inquiry]} />
+                  ) : null}
                 </li>
               ))}
             </ul>
           </section>
         ) : null}
+
+        {program.inquiries ? <InquiryButtons actions={program.inquiries} /> : null}
 
         {program.links && program.links.length > 0 ? (
           <ul className="space-y-2">

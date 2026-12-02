@@ -1,6 +1,8 @@
 import { TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { RequestAssistanceForm } from "@/components/request-assistance-form";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { church } from "@/lib/facts";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -25,13 +27,8 @@ export default function GetHelpPage() {
               and provides food to anyone who needs it, no questions asked. Volunteers
               fill it daily with non-perishable food.
             </p>
-            <p>
-              Darlene Melton,{" "}
-              <TextLink href="mailto:marvinjmelton@bellsouth.net">
-                marvinjmelton@bellsouth.net
-              </TextLink>
-              .
-            </p>
+            <p>Darlene Melton.</p>
+            <OpenAskAggyButton button={askAggyActions.pantryQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem title="Backpacks for Kids" href="/programs/backpacks-for-kids">
             <p>
@@ -40,13 +37,8 @@ export default function GetHelpPage() {
               school breaks, and holidays. Volunteers pack and deliver food to the
               schools.
             </p>
-            <p>
-              Julie Doss,{" "}
-              <TextLink href="mailto:julieadoss@gmail.com">julieadoss@gmail.com</TextLink>
-              . Jamie Sidler,{" "}
-              <TextLink href="mailto:jsidler07@hotmail.com">jsidler07@hotmail.com</TextLink>
-              .
-            </p>
+            <p>Julie Doss. Jamie Sidler. This is not a walk-up pantry.</p>
+            <OpenAskAggyButton button={askAggyActions.backpacksQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem title="Community Garden" href="/programs#community-garden">
             <p>
@@ -55,10 +47,10 @@ export default function GetHelpPage() {
               Little Pantry, and East Lincoln Christian Ministries.
             </p>
             <p>
-              Carol,{" "}
-              <TextLink href="mailto:outreach@denverumc.org">outreach@denverumc.org</TextLink>
-              .
+              Carol. Upcoming garden notices also use the church outreach mailbox,{" "}
+              <TextLink href="mailto:outreach@denverumc.org">outreach@denverumc.org</TextLink>.
             </p>
+            <OpenAskAggyButton button={askAggyActions.gardenQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem
             title="East Lincoln Christian Ministry"
@@ -109,11 +101,8 @@ export default function GetHelpPage() {
               Most are referred through school counselors and social workers or Sunrise
               Resource outreach.
             </p>
-            <p>
-              Leslie Barlowe,{" "}
-              <TextLink href="mailto:lesliebarlowe@gmail.com">lesliebarlowe@gmail.com</TextLink>
-              .
-            </p>
+            <p>Leslie Barlowe.</p>
+            <OpenAskAggyButton button={askAggyActions.asburyQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem
             title="Amy's Closet & Amy's House"
@@ -172,11 +161,12 @@ export default function GetHelpPage() {
               decorative items, or king-size beds or linens.
             </p>
             <p>
-              Sorting is Tuesdays 10:00 a.m.–noon with Dale Webster at{" "}
-              <TextLink href="mailto:faf@denverumc.org">faf@denverumc.org</TextLink>.
-              The October newsletter also says Mission Depot is open Tuesdays
-              9:00–11:00 a.m., or by appointment.
+              Sorting is Tuesdays 10:00 a.m.–noon with Dale Webster. The October
+              newsletter also says Mission Depot is open Tuesdays 9:00–11:00 a.m., or
+              by appointment. Offering an item still uses the program mailbox above
+              so a picture can be attached.
             </p>
+            <OpenAskAggyButton button={askAggyActions.fafQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
         </section>
 
@@ -190,10 +180,8 @@ export default function GetHelpPage() {
               certain repairs to unsafe homes for those who cannot afford the repairs
               themselves.
             </p>
-            <p>
-              Wally Mlynarski,{" "}
-              <TextLink href="mailto:wzm.fish@gmail.com">wzm.fish@gmail.com</TextLink>.
-            </p>
+            <p>Wally Mlynarski.</p>
+            <OpenAskAggyButton button={askAggyActions.buildingQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem title="Birdies" href="/programs#birdies">
             <p>
@@ -202,15 +190,11 @@ export default function GetHelpPage() {
               Christmas stockings for middle and high school students chosen by those
               social workers.
             </p>
-            <p>
-              Carol Brown,{" "}
-              <TextLink href="mailto:outreach@denverumc.org">outreach@denverumc.org</TextLink>
-              . For Christmas stocking items, the October newsletter uses{" "}
-              <TextLink href="mailto:carol.brown@denverumc.org">
-                carol.brown@denverumc.org
-              </TextLink>
-              .
-            </p>
+            <p>Carol Brown. Christmas stocking help uses the stocking sign-up.</p>
+            <div className="flex flex-wrap gap-3">
+              <OpenAskAggyButton button={askAggyActions.birdiesQuestion}>Ask a Question</OpenAskAggyButton>
+              <OpenAskAggyButton button={askAggyActions.stockings}>How Do I Sign Up?</OpenAskAggyButton>
+            </div>
           </HelpItem>
           <HelpItem title="Love Denver" href="/programs#love-denver">
             <p>
@@ -244,17 +228,8 @@ export default function GetHelpPage() {
               mentor, tutor, and teach job skills. Battleground Elementary focuses on
               reading below grade level.
             </p>
-            <p>
-              Mary Repko,{" "}
-              <TextLink href="mailto:repkomary@gmail.com">repkomary@gmail.com</TextLink>
-              . Christina Sutton,{" "}
-              <TextLink href="mailto:christinasuttontransition@gmail.com">
-                christinasuttontransition@gmail.com
-              </TextLink>
-              . Bob Smith,{" "}
-              <TextLink href="mailto:bobs709356@gmail.com">bobs709356@gmail.com</TextLink>
-              .
-            </p>
+            <p>Mary Repko, Rock Springs. Christina Sutton, Asbury Academy. Bob Smith, Battleground Elementary.</p>
+            <OpenAskAggyButton button={askAggyActions.mentoringQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem title="Foster family partners" href="/programs#foster" badge="Partners">
             <p>
@@ -334,14 +309,8 @@ export default function GetHelpPage() {
               Prayer shawls are given for hope, comfort, and healing, and also to
               celebrate happy occasions. The ministry meets monthly in the library.
             </p>
-            <p>
-              Shawn Eudy,{" "}
-              <TextLink href="mailto:shawnwyatteudy52@gmail.com">
-                shawnwyatteudy52@gmail.com
-              </TextLink>
-              . Carla Freeman,{" "}
-              <TextLink href="mailto:freecef@aol.com">freecef@aol.com</TextLink>.
-            </p>
+            <p>Shawn Eudy. Carla Freeman.</p>
+            <OpenAskAggyButton button={askAggyActions.prayerQuestion}>Ask a Question</OpenAskAggyButton>
           </HelpItem>
           <HelpItem title="Harbour Health" href="/programs#harbour-health" badge="Partner">
             <p>

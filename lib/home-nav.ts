@@ -5,6 +5,7 @@ export type HomeNavItem = {
 };
 
 export const homeNavItems: HomeNavItem[] = [
+  { label: "Home", href: "/" },
   {
     label: "Who We Are",
     href: "/who-we-are",

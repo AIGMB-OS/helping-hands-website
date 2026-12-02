@@ -1,13 +1,14 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { DavidFundraiserFeature } from "@/components/david-fundraiser-feature";
 import { Note } from "@/components/note";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { davidFundraiserPath } from "@/lib/david-garmon";
 import {
   church,
   donateFormUrl,
   donationsSentence,
-  hhEmail,
   taxLine,
 } from "@/lib/facts";
 import type { Metadata } from "next";
@@ -62,11 +63,8 @@ export default function DonatePage() {
               <TextLink href="tel:+17042692875">(704) 269-2875</TextLink>.
             </li>
             <li>
-              Little Pantry: non-perishable food. Darlene Melton,{" "}
-              <TextLink href="mailto:marvinjmelton@bellsouth.net">
-                marvinjmelton@bellsouth.net
-              </TextLink>
-              .
+              Little Pantry: non-perishable food. Darlene Melton.{" "}
+              <OpenAskAggyButton button={askAggyActions.pantryQuestion}>Ask a Question</OpenAskAggyButton>
             </li>
             <li>
               Backpacks for Kids:{" "}
@@ -83,16 +81,13 @@ export default function DonatePage() {
               .
             </li>
             <li>
-              Lakewood TV: sponsor service for a room at{" "}
-              <TextLink href={`mailto:${hhEmail}`}>{hhEmail}</TextLink>.
+              Lakewood TV: sponsor service for a room.{" "}
+              <OpenAskAggyButton button={askAggyActions.lakewood}>Become a Sponsor</OpenAskAggyButton>
             </li>
             <li>Prayer shawls made by volunteers.</li>
             <li>
-              First Thursday Lunch desserts. Wendi Sweet,{" "}
-              <TextLink href="mailto:wendi.sweet@denverumc.org">
-                wendi.sweet@denverumc.org
-              </TextLink>
-              .
+              First Thursday Lunch desserts. Wendi Sweet.{" "}
+              <OpenAskAggyButton button={askAggyActions.lunchDesserts}>How Do I Sign Up?</OpenAskAggyButton>
             </li>
           </ul>
         </section>
@@ -148,13 +143,15 @@ export default function DonatePage() {
           </p>
           <h3 className="card-title">Charlie Blackburn Memorial Golf Tournament</h3>
           <p>
-            Annual. The 2026 tournament was April 27. The next date is Monday,
-            April 26, 2027, 11:00 a.m.–6:00 p.m. Save the date. There is no course,
-            fee, or registration link.{" "}
+            Annual one-time event. The 2026 tournament was April 27. The next date is
+            Monday, April 26, 2027, 11:00 a.m.–6:00 p.m. Save the date. There is no
+            course, fee, or registration link.{" "}
             <TextLink href="https://www.facebook.com/share/p/1GPqkkokeb/">
               Pictures from the 2026 tournament
             </TextLink>
-            .
+            .{" "}
+            <OpenAskAggyButton button={askAggyActions.golfVolunteer}>How Do I Sign Up?</OpenAskAggyButton>{" "}
+            <OpenAskAggyButton button={askAggyActions.golfSponsor}>Become a Sponsor</OpenAskAggyButton>
           </p>
           <h3 className="card-title">Hesed House Fashion Show</h3>
           <p>

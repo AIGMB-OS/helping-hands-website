@@ -1,5 +1,7 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,9 +23,12 @@ export default function WaysToJoinUsPage() {
           </TextLink>
           .
         </p>
-        <ButtonLink href="/volunteer" variant="outline" className="w-fit">
-          Volunteer
-        </ButtonLink>
+        <div className="flex flex-wrap gap-3">
+          <OpenAskAggyButton button={askAggyActions.meeting}>Message Our Team</OpenAskAggyButton>
+          <ButtonLink href="/volunteer" variant="outline" className="w-fit">
+            Volunteer
+          </ButtonLink>
+        </div>
       </div>
     </InteriorV2Page>
   );

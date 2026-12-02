@@ -1,6 +1,7 @@
 import { TextLink } from "@/components/button-link";
 import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { church, hhEmail } from "@/lib/facts";
 import type { Metadata } from "next";
 
@@ -26,7 +27,9 @@ export default function ContactPage() {
           <p>
             <TextLink href={`mailto:${hhEmail}`}>{hhEmail}</TextLink>
           </p>
-          <OpenAskAggyButton className="mt-2" />
+          <OpenAskAggyButton className="mt-2" button={askAggyActions.meeting}>
+            Message Our Team
+          </OpenAskAggyButton>
         </section>
 
         <section className="border-t border-border pt-10">

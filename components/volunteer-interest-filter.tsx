@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import {
   volunteerInterests,
   volunteerOpportunities,
@@ -36,11 +37,36 @@ export function VolunteerInterestFilter() {
 
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
         {filtered.map((opp) => (
-          <li key={opp.id} className="soft-card">
-            <p className="label">{opp.term === "long" ? "Ongoing" : "Seasonal / project"}</p>
+          <li key={opp.id} id={`opportunity-${opp.id}`} className="soft-card scroll-mt-28">
+            <p className="label">
+              {opp.term === "long" ? "Ongoing" : "Short-term"}
+              {" · "}
+              {opp.cadence === "recurring" ? "Recurring opportunity" : "One-time event"}
+            </p>
             <h3 className="card-title mt-1">{opp.title}</h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed">{opp.summary}</p>
-            <div className="mt-4 flex flex-wrap gap-3 text-sm">
+            <p className="mt-2 text-sm leading-relaxed">
+              <span className="font-semibold">What volunteers do: </span>
+              {opp.summary}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              <span className="font-semibold">Schedule and location: </span>
+              {opp.schedule}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              <span className="font-semibold">Participation requirements: </span>
+              {opp.requirements}
+            </p>
+            {opp.leads ? (
+              <p className="mt-2 text-sm leading-relaxed">
+                <span className="font-semibold">Leadership: </span>
+                {opp.leads}
+              </p>
+            ) : null}
+            <div className="mt-4 flex flex-wrap items-end gap-3">
+              {opp.inquiry ? <InquiryButton action={opp.inquiry} /> : null}
+              {opp.extraInquiries?.map((item) => (
+                <InquiryButton key={item.button} action={item} />
+              ))}
               {opp.programHref ? (
                 <ButtonLink href={opp.programHref} variant="outline">
                   Program
@@ -48,9 +74,6 @@ export function VolunteerInterestFilter() {
               ) : null}
               {opp.signup ? (
                 <TextLink href={opp.signup.href}>{opp.signup.label}</TextLink>
-              ) : null}
-              {opp.contact ? (
-                <TextLink href={opp.contact.href}>{opp.contact.label}</TextLink>
               ) : null}
             </div>
           </li>
@@ -62,6 +85,21 @@ export function VolunteerInterestFilter() {
           No published opportunities match this filter.
         </p>
       ) : null}
+    </div>
+  );
+}
+
+function InquiryButton({
+  action,
+}: {
+  action: { label: string; button: string; caption?: string };
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      {action.caption ? (
+        <span className="text-xs font-semibold text-muted-foreground">{action.caption}</span>
+      ) : null}
+      <OpenAskAggyButton button={action.button}>{action.label}</OpenAskAggyButton>
     </div>
   );
 }

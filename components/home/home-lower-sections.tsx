@@ -1,7 +1,9 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { VolunteerInterestFilter } from "@/components/volunteer-interest-filter";
 import { FittedPhoto } from "@/components/remote-image";
 import { galleryPhotos } from "@/lib/gallery-photos";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { hhEmail } from "@/lib/facts";
 import { programs } from "@/lib/programs";
 import { Handshake } from "lucide-react";
@@ -88,10 +90,11 @@ export function HomeLowerSections() {
           Spiritual Gift Connection
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed">
-          Talk with ministry leads at the monthly meeting or by email to find service that fits your
-          gifts and interests.
+          Talk with ministry leads at the monthly meeting to find service that fits your gifts and
+          interests. Separate duties for this name are not published.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
+          <OpenAskAggyButton button={askAggyActions.spiritual}>How Do I Sign Up?</OpenAskAggyButton>
           <ButtonLink href="/get-involved#spiritual-gifts">Learn more</ButtonLink>
           <ButtonLink href="/who-we-are#meeting" variant="outline">
             Monthly meeting

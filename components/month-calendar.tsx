@@ -1,6 +1,7 @@
 "use client";
 
 import { TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { recurringMarkersForDay } from "@/lib/calendar-recurring";
 import type { CalendarEntry } from "@/lib/site-events";
 import { eventsInMonth, recurringSchedules, upcomingDatedEvents } from "@/lib/site-events";
@@ -186,11 +187,22 @@ export function MonthCalendar({ now, enableMonthNavigation = false }: MonthCalen
                   {ev.place ? ` · ${ev.place}` : ""}
                 </p>
                 {ev.detail ? <p className="mt-2 text-sm leading-relaxed">{ev.detail}</p> : null}
-                <div className="mt-2 flex flex-wrap gap-3 text-sm">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  One-time event
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
                   {ev.href ? <TextLink href={ev.href}>Event details</TextLink> : null}
                   {ev.ics ? <TextLink href={ev.ics}>Add to calendar</TextLink> : null}
                   {ev.volunteerHref ? (
-                    <TextLink href={ev.volunteerHref}>Volunteer</TextLink>
+                    <TextLink href={ev.volunteerHref}>Details</TextLink>
+                  ) : null}
+                  {ev.volunteerButton ? (
+                    <OpenAskAggyButton button={ev.volunteerButton}>
+                      {ev.volunteerLabel || "How Do I Sign Up?"}
+                    </OpenAskAggyButton>
+                  ) : null}
+                  {ev.sponsorButton ? (
+                    <OpenAskAggyButton button={ev.sponsorButton}>Become a Sponsor</OpenAskAggyButton>
                   ) : null}
                 </div>
               </li>
@@ -215,11 +227,16 @@ export function MonthCalendar({ now, enableMonthNavigation = false }: MonthCalen
               {item.detail ? (
                 <p className="mt-1 text-muted-foreground">{item.detail}</p>
               ) : null}
-              <div className="mt-2 flex flex-wrap gap-3">
+              <div className="mt-2 flex flex-wrap items-center gap-3">
                 {item.href ? <TextLink href={item.href}>Details</TextLink> : null}
                 {item.ics ? <TextLink href={item.ics}>Add to calendar</TextLink> : null}
                 {item.volunteerHref ? (
-                  <TextLink href={item.volunteerHref}>Volunteer</TextLink>
+                  <TextLink href={item.volunteerHref}>Details</TextLink>
+                ) : null}
+                {item.volunteerButton ? (
+                  <OpenAskAggyButton button={item.volunteerButton}>
+                    {item.volunteerLabel || "How Do I Sign Up?"}
+                  </OpenAskAggyButton>
                 ) : null}
               </div>
             </li>

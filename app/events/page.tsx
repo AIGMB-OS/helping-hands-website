@@ -1,5 +1,7 @@
 import { TextLink } from "@/components/button-link";
+import { OpenAskAggyButton } from "@/components/contact/open-ask-aggy-button";
 import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
+import { askAggyActions } from "@/lib/ask-aggy-actions";
 import { handUpLatest } from "@/lib/facts";
 import type { Metadata } from "next";
 
@@ -16,6 +18,7 @@ export default function EventsPage() {
         <section className="space-y-6">
           <h2 className="section-title">Recurring</h2>
           <article>
+            <p className="label">Recurring opportunity</p>
             <h3 className="card-title">Helping Hands Meeting</h3>
             <p className="mt-2">
               First Monday of each month, 10:30 a.m.–12:00 p.m., Chapel. You are
@@ -23,19 +26,31 @@ export default function EventsPage() {
               you can help. If you are interested in a specific ministry, please
               speak with the ministry lead following the meeting.
             </p>
+            <OpenAskAggyButton className="mt-3" button={askAggyActions.meeting}>
+              Message Our Team
+            </OpenAskAggyButton>
           </article>
           <article>
+            <p className="label">Recurring opportunity</p>
             <h3 className="card-title">First Thursday Lunch</h3>
             <p className="mt-2">
               First Thursday, September–May, 11:00 a.m.–1:00 p.m., in the FLC. A
               complete meal with dessert and a drink is $10. 8x8 pies are $12.
+              Volunteers serve and clean up. Denzil Bell leads serving. Wendi Sweet
+              leads desserts.
             </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <OpenAskAggyButton button={askAggyActions.lunch}>How Do I Sign Up?</OpenAskAggyButton>
+              <OpenAskAggyButton button={askAggyActions.lunchDesserts}>How Do I Sign Up?</OpenAskAggyButton>
+            </div>
           </article>
           <article id="prayer-shawl">
+            <p className="label">Recurring opportunity</p>
             <h3 className="card-title">Prayer Shawl Ministry</h3>
             <p className="mt-2">
               Monthly, in the library. Sunday, October 18, 2026, 4:00–6:00 p.m.
-              New knitters and crocheters are welcome.{" "}
+              New knitters and crocheters are welcome. Shawn Eudy and Carla Freeman
+              lead the ministry.{" "}
               <TextLink href="https://www.denverumc.org/events/prayer-shawl-ministry/2026-10-18">
                 Event page
               </TextLink>
@@ -45,16 +60,25 @@ export default function EventsPage() {
               </TextLink>
               .
             </p>
+            <OpenAskAggyButton className="mt-3" button={askAggyActions.prayer}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
           </article>
           <article>
+            <p className="label">Recurring opportunity</p>
             <h3 className="card-title">Sewing Ladies</h3>
-            <p className="mt-2">Mondays, 9:00 a.m.–noon.</p>
+            <p className="mt-2">Mondays, 9:00 a.m.–noon. Wanda Reynolds leads the group.</p>
+            <OpenAskAggyButton className="mt-3" button={askAggyActions.sewing}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
           </article>
         </section>
 
         <section className="space-y-6">
           <h2 className="section-title">Dated events</h2>
+          <p className="text-sm">One-time dates. They are separate from the recurring list above.</p>
           <article>
+            <p className="label">One-time event</p>
             <h3 className="card-title">Monday, November 2, 2026</h3>
             <p className="mt-2">
               Helping Hands Meeting, 10:30 a.m.–12:00 p.m., Chapel.{" "}
@@ -69,6 +93,7 @@ export default function EventsPage() {
             </p>
           </article>
           <article>
+            <p className="label">One-time event</p>
             <h3 className="card-title">Thursday, November 5, 2026</h3>
             <p className="mt-2">
               First Thursday Lunch, 11:00 a.m.–1:00 p.m., FLC.{" "}
@@ -81,17 +106,26 @@ export default function EventsPage() {
               </TextLink>
               .
             </p>
+            <OpenAskAggyButton className="mt-3" button={askAggyActions.lunch}>
+              How Do I Sign Up?
+            </OpenAskAggyButton>
           </article>
           <article id="golf">
+            <p className="label">One-time event</p>
             <h3 className="card-title">Monday, April 26, 2027</h3>
             <p className="mt-2">
               Charlie Blackburn Memorial Golf Tournament, 11:00 a.m.–6:00 p.m. Save
-              the Date. The 2026 tournament was April 27.{" "}
+              the Date. The 2026 tournament was April 27. Volunteer duties and
+              sponsorship levels are not published.{" "}
               <TextLink href="https://www.denverumc.org/events/golf-tournament/2027-04-26">
                 Event page
               </TextLink>
               .
             </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <OpenAskAggyButton button={askAggyActions.golfVolunteer}>How Do I Sign Up?</OpenAskAggyButton>
+              <OpenAskAggyButton button={askAggyActions.golfSponsor}>Become a Sponsor</OpenAskAggyButton>
+            </div>
           </article>
         </section>
 
@@ -99,12 +133,13 @@ export default function EventsPage() {
           <h2 className="section-title">Rake &apos;n Run</h2>
           <p>
             The signup form is titled Rake &apos;n Run (2025) and says Saturday,
-            November 22. That Saturday has passed.{" "}
+            November 22. That Saturday has passed. A current date is not published.{" "}
             <TextLink href="https://forms.ministryforms.net/viewForm.aspx?formid=c0d0ff66-46d2-45e6-a3bd-a75e70d8ec48">
               Open the 2025 form
             </TextLink>
             .
           </p>
+          <OpenAskAggyButton button={askAggyActions.rake}>How Do I Sign Up?</OpenAskAggyButton>
         </section>
 
         <section className="space-y-4">
@@ -118,7 +153,8 @@ export default function EventsPage() {
           <ul className="list-disc space-y-3 pl-5">
             <li>
               October 15 — Sunrise Fall Festival. Volunteer help and donations are
-              needed. Contact Lea.
+              needed. Contact Lea. A signup link is not published.{" "}
+              <OpenAskAggyButton button={askAggyActions.sunrise}>How Do I Sign Up?</OpenAskAggyButton>
             </li>
             <li>
               October 17 — Apple Fest 5K, United Way of Lincoln County, 8:00 a.m.,
@@ -126,7 +162,8 @@ export default function EventsPage() {
             </li>
             <li>
               October 24 — Community Garden Workday, 8:00 a.m., at Denver United
-              Methodist Church.
+              Methodist Church.{" "}
+              <OpenAskAggyButton button={askAggyActions.garden}>How Do I Sign Up?</OpenAskAggyButton>
             </li>
             <li>
               October 24 — Missional Network Family Fun Day, Rock Springs
@@ -151,9 +188,13 @@ export default function EventsPage() {
               required.
             </li>
             <li>
-              November 3 — Asbury school shopping day, 9:00 a.m.–2:30 p.m.
+              November 3 — Asbury school shopping day, 9:00 a.m.–2:30 p.m.{" "}
+              <OpenAskAggyButton button={askAggyActions.asbury}>How Do I Sign Up?</OpenAskAggyButton>
             </li>
-            <li>November 3 — Backpacks packing, 9 a.m.</li>
+            <li>
+              November 3 — Backpacks packing, 9 a.m.{" "}
+              <OpenAskAggyButton button={askAggyActions.backpacks}>How Do I Sign Up?</OpenAskAggyButton>
+            </li>
             <li>
               November 3 — Bridge of Hearts, 9:30–11:30 a.m., 124 Talbert Pointe
               Dr., Mooresville.
@@ -163,7 +204,8 @@ export default function EventsPage() {
               Life Center.
             </li>
             <li>
-              November 7 — Asbury Sunrise shopping day, 9:00 a.m.–2:30 p.m.
+              November 7 — Asbury Sunrise shopping day, 9:00 a.m.–2:30 p.m.{" "}
+              <OpenAskAggyButton button={askAggyActions.asbury}>Volunteer for This Program</OpenAskAggyButton>
             </li>
             <li>
               November 7 — Hesed House Fashion Show, 6:00–9:00 p.m., James Warren

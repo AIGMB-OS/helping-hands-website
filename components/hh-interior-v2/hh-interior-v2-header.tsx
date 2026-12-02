@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const nav = [
+  { href: "/", label: "Home" },
   { href: "/who-we-are", label: "Who We Are" },
   { href: "/what-we-do", label: "What We Do" },
   { href: "/get-involved", label: "Get Involved" },
@@ -13,6 +14,7 @@ const nav = [
 ] as const;
 
 function isCurrent(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
   if (href.includes("#")) return pathname === href.split("#")[0];
   return pathname === href || pathname.startsWith(`${href}/`);
 }

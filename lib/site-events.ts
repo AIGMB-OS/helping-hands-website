@@ -1,3 +1,5 @@
+import { askAggyActions } from "@/lib/ask-aggy-actions";
+
 export type CalendarEntry = {
   id: string;
   title: string;
@@ -10,6 +12,10 @@ export type CalendarEntry = {
   href?: string;
   ics?: string;
   volunteerHref?: string;
+  /** Exact Ask Aggy dashboard button label. */
+  volunteerButton?: string;
+  volunteerLabel?: string;
+  sponsorButton?: string;
 };
 
 /** Recurring schedules (shown on calendar in recurring color). */
@@ -24,6 +30,8 @@ export const recurringSchedules: CalendarEntry[] = [
     detail:
       "You are invited to hear the many ways God is moving in this community and how you can help. Speak with a ministry lead after the meeting.",
     volunteerHref: "/who-we-are#meeting",
+    volunteerButton: askAggyActions.meeting,
+    volunteerLabel: "Message Our Team",
     ics: "https://www.denverumc.org/events/helping-hands-meeting/2026-11-02.ics",
   },
   {
@@ -35,7 +43,8 @@ export const recurringSchedules: CalendarEntry[] = [
     recurring: true,
     detail: "Complete meal with dessert and drink is $10. 8x8 pies are $12.",
     href: "/programs#first-thursday",
-    volunteerHref: "mailto:denzilmbell@gmail.com",
+    volunteerButton: askAggyActions.lunch,
+    volunteerLabel: "How Do I Sign Up?",
   },
   {
     id: "prayer-shawl",
@@ -44,7 +53,8 @@ export const recurringSchedules: CalendarEntry[] = [
     time: "Monthly, library",
     recurring: true,
     href: "/programs#prayer-shawl",
-    volunteerHref: "mailto:shawnwyatteudy52@gmail.com",
+    volunteerButton: askAggyActions.prayer,
+    volunteerLabel: "How Do I Sign Up?",
   },
   {
     id: "sewing-ladies",
@@ -53,7 +63,8 @@ export const recurringSchedules: CalendarEntry[] = [
     time: "Mondays, 9:00 a.m.–noon",
     recurring: true,
     href: "/programs#sewing-ladies",
-    volunteerHref: "mailto:wandareynolds@gmail.com",
+    volunteerButton: askAggyActions.sewing,
+    volunteerLabel: "How Do I Sign Up?",
   },
   {
     id: "faf-sort",
@@ -62,7 +73,8 @@ export const recurringSchedules: CalendarEntry[] = [
     time: "Tuesdays (see program page for published hours)",
     recurring: true,
     href: "/programs#furnish-a-future",
-    volunteerHref: "mailto:faf@denverumc.org",
+    volunteerButton: askAggyActions.fafSort,
+    volunteerLabel: "How Do I Sign Up?",
   },
 ];
 
@@ -76,6 +88,8 @@ export const datedEvents: CalendarEntry[] = [
     href: "https://www.denverumc.org/events/helping-hands-meeting/2026-11-02",
     ics: "https://www.denverumc.org/events/helping-hands-meeting/2026-11-02.ics",
     volunteerHref: "/who-we-are#meeting",
+    volunteerButton: askAggyActions.meeting,
+    volunteerLabel: "Message Our Team",
   },
   {
     id: "lunch-2026-11-05",
@@ -85,7 +99,8 @@ export const datedEvents: CalendarEntry[] = [
     place: "FLC",
     href: "https://www.denverumc.org/events/first-thursday-lunch/2026-11-05",
     ics: "https://www.denverumc.org/events/first-thursday-lunch/2026-11-05.ics",
-    volunteerHref: "mailto:denzilmbell@gmail.com",
+    volunteerButton: askAggyActions.lunch,
+    volunteerLabel: "How Do I Sign Up?",
   },
   {
     id: "prayer-2026-10-18",
@@ -95,7 +110,8 @@ export const datedEvents: CalendarEntry[] = [
     place: "Library",
     href: "https://www.denverumc.org/events/prayer-shawl-ministry/2026-10-18",
     ics: "https://www.denverumc.org/events/prayer-shawl-ministry/2026-10-18.ics",
-    volunteerHref: "mailto:shawnwyatteudy52@gmail.com",
+    volunteerButton: askAggyActions.prayer,
+    volunteerLabel: "How Do I Sign Up?",
   },
   {
     id: "golf-2027-04-26",
@@ -105,6 +121,9 @@ export const datedEvents: CalendarEntry[] = [
     detail: "Save the date",
     href: "https://www.denverumc.org/events/golf-tournament/2027-04-26",
     volunteerHref: "/get-involved#golf",
+    volunteerButton: askAggyActions.golfVolunteer,
+    volunteerLabel: "How Do I Sign Up?",
+    sponsorButton: askAggyActions.golfSponsor,
   },
 ];
 
