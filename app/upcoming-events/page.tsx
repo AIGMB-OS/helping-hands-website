@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/button-link";
 import { DavidFundraiserFeature } from "@/components/david-fundraiser-feature";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { davidFundraiserPath } from "@/lib/david-garmon";
 import { upcomingEvents } from "@/lib/upcoming-events";
 import type { Metadata } from "next";
@@ -13,13 +13,8 @@ export const metadata: Metadata = {
 
 export default function UpcomingEventsPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Upcoming Events"
-        title="What's ahead"
-        lede="David Garmon's fundraiser, and the next dated gatherings."
-      />
-      <div className="mx-auto max-w-6xl space-y-8 px-5 py-12">
+    <InteriorV2Page title="Upcoming Events" subtitle="David Garmon&apos;s fundraiser, and the next dated gatherings.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl space-y-8 px-5 py-12">
         <DavidFundraiserFeature actionHref={davidFundraiserPath} />
         <ul className="grid gap-4 md:grid-cols-2">
           {upcomingEvents.map((event) => (
@@ -37,6 +32,6 @@ export default function UpcomingEventsPage() {
           All events
         </ButtonLink>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }

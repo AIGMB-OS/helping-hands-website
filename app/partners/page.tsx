@@ -1,5 +1,5 @@
 import { TextLink } from "@/components/button-link";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -182,13 +182,8 @@ const categories: {
 
 export default function PartnersPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Partners"
-        title="Community partners"
-        lede="These organizations are not Helping Hands offices. They are grouped by the services they provide."
-      />
-      <div className="mx-auto max-w-6xl space-y-10 px-5 py-12">
+    <InteriorV2Page title="Partners" subtitle="These organizations are not Helping Hands offices. They are grouped by the services they provide.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl space-y-10 px-5 py-12">
         {categories.map((category) => (
           <section key={category.id} id={category.id} className="scroll-mt-28">
             <h2 className="section-title">{category.title}</h2>
@@ -207,7 +202,7 @@ export default function PartnersPage() {
           </section>
         ))}
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }
 

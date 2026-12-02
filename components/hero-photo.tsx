@@ -1,24 +1,15 @@
-import { missionParagraph } from "@/lib/facts";
+import {
+  introParagraphOne,
+  orgFullName,
+  tagline,
+  taxLine,
+} from "@/lib/facts";
 import { Gift, HandHelping, Heart } from "lucide-react";
 import Link from "next/link";
 
-const missionParts = [
-  "Helping Hands is an outreach ministry founded at DUMC, featuring ",
-  "compassionate, community-wide volunteers",
-  " dedicated to serving others in and around Lincoln County. We are well-connected with Lincoln County Schools, Christian Ministries, the domestic abuse and homeless shelters, and other churches and agencies. Because of these ",
-  "long-term relationships",
-  ", the ministries within Helping Hands work to address the ",
-  "real needs of our neighbors",
-  ".",
-] as const;
-
 export function HomeHero() {
-  const plainMission = missionParts.join("");
-  const emphasized = plainMission === missionParagraph;
-
   return (
     <section id="hero" aria-labelledby="hero-heading">
-      {/* Approved photograph only. The introduction sits under it. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/hero.jpg"
@@ -29,31 +20,26 @@ export function HomeHero() {
       />
       <div className="wrap section">
         <div className="mission-grid">
-          <h1 id="hero-heading" className="display">
-            Building Community Through Service
-          </h1>
           <div>
-            {emphasized ? (
-              <p className="mission-copy">
-                {missionParts[0]}
-                <strong>{missionParts[1]}</strong>
-                {missionParts[2]}
-                <strong>{missionParts[3]}</strong>
-                {missionParts[4]}
-                <strong>{missionParts[5]}</strong>
-                {missionParts[6]}
-              </p>
-            ) : (
-              <p className="mission-copy">{missionParagraph}</p>
-            )}
+            <p className="eyebrow">{tagline}</p>
+            <h1 id="hero-heading" className="display mt-2">
+              {orgFullName}
+            </h1>
+            <p className="mt-2 text-sm font-semibold text-pine">{taxLine}</p>
+          </div>
+          <div>
+            <p className="mission-copy">{introParagraphOne}</p>
             <div className="btn-row">
+              <Link href="/who-we-are" className="btn btn-secondary">
+                Who We Are
+              </Link>
               <Link href="/get-help" className="btn btn-primary">
                 <HandHelping aria-hidden="true" />
-                Get Help
+                Need Help?
               </Link>
-              <Link href="/volunteer" className="btn btn-secondary">
+              <Link href="/get-involved" className="btn btn-secondary">
                 <Heart aria-hidden="true" />
-                Volunteer
+                Get Involved
               </Link>
               <Link href="/donate" className="btn btn-dark">
                 <Gift aria-hidden="true" />

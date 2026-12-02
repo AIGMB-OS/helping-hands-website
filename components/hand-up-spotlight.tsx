@@ -5,7 +5,7 @@ import { handUpCard } from "@/lib/programs";
 
 export function HandUpSpotlight({
   id = "hand-up",
-  archiveHref = "/about#hand-up",
+  archiveHref = "/what-we-do#hand-up-list",
 }: {
   id?: string;
   archiveHref?: string;

@@ -1,7 +1,7 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
 import { DavidFundraiserFeature } from "@/components/david-fundraiser-feature";
 import { Note } from "@/components/note";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { davidFundraiserPath } from "@/lib/david-garmon";
 import {
   church,
@@ -20,17 +20,11 @@ export const metadata: Metadata = {
 
 export default function DonatePage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Donate"
-        title="Support Helping Hands"
-        lede={
-          <>
-            {taxLine} {donationsSentence}
-          </>
-        }
-      />
-      <div className="mx-auto max-w-6xl [&>*]:max-w-3xl space-y-10 px-5 py-12">
+    <InteriorV2Page
+      title="Donate"
+      subtitle="Support Helping Hands through the Support Helping Hands form, Tax ID 39-4766413. This is not the church offering."
+    >
+      <div className="hh-interior-v2-legacy-content mx-auto max-w-6xl [&>*]:max-w-3xl space-y-10 px-5 py-12">
         <section className="rounded-xl border border-border bg-card p-6 sm:p-8">
           <h2 className="section-title">Donation form</h2>
           <p className="mt-3">
@@ -173,6 +167,6 @@ export default function DonatePage() {
           </p>
         </section>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }

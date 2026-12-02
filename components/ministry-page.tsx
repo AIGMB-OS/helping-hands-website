@@ -1,5 +1,5 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { programs, type Program } from "@/lib/programs";
 
 const accessCopy: Record<string, string[]> = {
@@ -23,9 +23,8 @@ export function MinistryPage({ slug }: { slug: string }) {
   const access = extra.filter((line) => !shown.has(line));
 
   return (
-    <main>
-      <PageIntro title={program.name} lede={program.sentence} />
-      <div className="mx-auto max-w-6xl [&>*]:max-w-3xl space-y-8 px-5 py-12">
+    <InteriorV2Page title={program.name} subtitle={program.sentence}>
+      <div className="hh-interior-v2-legacy-content mx-auto max-w-6xl [&>*]:max-w-3xl space-y-8 px-5 py-12">
         {program.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -70,7 +69,7 @@ export function MinistryPage({ slug }: { slug: string }) {
           Get Help
         </ButtonLink>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }
 

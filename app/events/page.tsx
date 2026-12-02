@@ -1,5 +1,5 @@
 import { TextLink } from "@/components/button-link";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { handUpLatest } from "@/lib/facts";
 import type { Metadata } from "next";
 
@@ -11,13 +11,8 @@ export const metadata: Metadata = {
 
 export default function EventsPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Events"
-        title="Meetings, lunch, and save-the-dates"
-        lede="Regular gatherings and the next dated events."
-      />
-      <div className="mx-auto max-w-6xl [&>*]:max-w-3xl space-y-12 px-5 py-12">
+    <InteriorV2Page title="Events" subtitle="Regular gatherings and the next dated events.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl [&>*]:max-w-3xl space-y-12 px-5 py-12">
         <section className="space-y-6">
           <h2 className="section-title">Recurring</h2>
           <article>
@@ -193,6 +188,6 @@ export default function EventsPage() {
           </p>
         </section>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }

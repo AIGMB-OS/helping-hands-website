@@ -6,8 +6,24 @@ export const hhEmail = "helpinghandsdenvernc@gmail.com";
 export const logoUrl =
   "https://dq5pwpg1q8ru0.cloudfront.net/2025/11/12/14/32/39/be91cb69-7741-4bf3-b6a5-9d465ed08d0d/Helping-Hands-logo.png";
 
+export const orgFullName = "Helping Hands Community Service Group";
+
+export const tagline = "Building Community Through Service";
+
 export const missionParagraph =
   "Helping Hands is an outreach ministry founded at DUMC, featuring compassionate, community-wide volunteers dedicated to serving others in and around Lincoln County. We are well-connected with Lincoln County Schools, Christian Ministries, the domestic abuse and homeless shelters, and other churches and agencies. Because of these long-term relationships, the ministries within Helping Hands work to address the real needs of our neighbors.";
+
+export const independenceParagraph =
+  "Helping Hands is an independent 501(c)(3) charitable organization serving Lincoln County. We began as an outreach ministry at Denver United Methodist Church and continue to collaborate with the church and many partners, without being exclusively a church ministry.";
+
+export const introParagraphOne =
+  "Helping Hands Community Service Group brings Lincoln County together through compassion, collaboration and service. We partner with local organizations and dedicated community volunteers to meet the needs of our neighbors and find meaningful solutions to the challenges facing our community.";
+
+export const introParagraphTwo =
+  "Through our longstanding relationships with Lincoln County Schools, Christian Ministries, domestic abuse and homeless shelters, local churches and community agencies, we connect people, resources and opportunities to make a lasting difference in the lives of our neighbors.";
+
+export const historyParagraph =
+  "Helping Hands began at Denver United Methodist Church as a community-wide volunteer outreach. Today we operate as Helping Hands Community Service Group, an independent nonprofit that partners with schools, ministries, shelters, churches, and agencies across Lincoln County.";
 
 export const taxLine =
   "Helping Hands is a 501(c)(3) nonprofit. Tax ID 39-4766413.";
@@ -27,15 +43,23 @@ export const church = {
 };
 
 export const nav = [
+  { href: "/who-we-are", label: "Who We Are" },
+  { href: "/what-we-do", label: "What We Do" },
+  { href: "/get-involved", label: "Get Involved" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/get-help", label: "Need Help?" },
+] as const;
+
+/** Kept reachable via footer and hub pages (spec: do not break URLs). */
+export const preservedLinks = [
   { href: "/", label: "Home" },
-  { href: "/get-help", label: "Get Help" },
+  { href: "/donate", label: "Donate" },
   { href: "/programs", label: "Programs" },
   { href: "/partners", label: "Partners" },
   { href: "/volunteer", label: "Volunteer" },
-  { href: "/donate", label: "Donate" },
   { href: "/events", label: "Events" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/photo-gallery", label: "Photo gallery" },
+  { href: "/upcoming-events", label: "Upcoming events" },
 ] as const;
 
 export const handUpLatest = {

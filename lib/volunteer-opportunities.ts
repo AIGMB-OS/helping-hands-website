@@ -1,0 +1,236 @@
+import { donateFormUrl, hhEmail, rakeFormUrl } from "@/lib/facts";
+
+export const volunteerInterests = [
+  { id: "food", label: "Food & pantry" },
+  { id: "children", label: "Children & schools" },
+  { id: "foster", label: "Foster & families" },
+  { id: "homeless", label: "Homelessness partners" },
+  { id: "hands-on", label: "Hands-on projects" },
+  { id: "mentoring", label: "Mentoring & tutoring" },
+  { id: "prayer", label: "Prayer & care" },
+  { id: "seasonal", label: "Seasonal events" },
+] as const;
+
+export type VolunteerInterestId = (typeof volunteerInterests)[number]["id"];
+
+export type VolunteerOpportunity = {
+  id: string;
+  title: string;
+  term: "short" | "long";
+  interests: VolunteerInterestId[];
+  summary: string;
+  programHref?: string;
+  contact?: { label: string; href: string };
+  signup?: { label: string; href: string };
+};
+
+/** Verified from published ministry pages and volunteer directory only. */
+export const volunteerOpportunities: VolunteerOpportunity[] = [
+  {
+    id: "asbury",
+    title: "Asbury Resource Center",
+    term: "short",
+    interests: ["children", "hands-on"],
+    summary: "Sort donations and assist families when shopping.",
+    programHref: "/programs#asbury",
+    contact: { label: "lesliebarlowe@gmail.com", href: "mailto:lesliebarlowe@gmail.com" },
+  },
+  {
+    id: "backpacks",
+    title: "Backpacks for Kids",
+    term: "short",
+    interests: ["food", "children"],
+    summary: "Pack and deliver weekend food for named schools.",
+    programHref: "/programs#backpacks",
+    signup: {
+      label: "SignUpGenius",
+      href: "https://www.signupgenius.com/go/20F0D4EAFA823AAFB6-50558396-20242025",
+    },
+    contact: { label: "julieadoss@gmail.com", href: "mailto:julieadoss@gmail.com" },
+  },
+  {
+    id: "garden",
+    title: "Community Garden",
+    term: "long",
+    interests: ["food", "hands-on"],
+    summary: "Harvest and maintain the garden; new and experienced gardeners welcome.",
+    programHref: "/programs#community-garden",
+    contact: { label: "outreach@denverumc.org", href: "mailto:outreach@denverumc.org" },
+  },
+  {
+    id: "lunch",
+    title: "First Thursday Lunch",
+    term: "short",
+    interests: ["food", "seasonal"],
+    summary: "Wednesday chicken prep and Thursday serve/clean, September–May.",
+    programHref: "/programs#first-thursday",
+    contact: { label: "denzilmbell@gmail.com", href: "mailto:denzilmbell@gmail.com" },
+  },
+  {
+    id: "faf-sort",
+    title: "Furnish a Future — sorting",
+    term: "long",
+    interests: ["hands-on"],
+    summary: "Sort donations Tuesdays (see program page for published hours).",
+    programHref: "/programs/furnish-a-future",
+    contact: { label: "faf@denverumc.org", href: "mailto:faf@denverumc.org" },
+  },
+  {
+    id: "faf-move",
+    title: "Furnish a Future — moving team",
+    term: "short",
+    interests: ["hands-on"],
+    summary: "Pickups and deliveries for furniture and household goods.",
+    programHref: "/programs/furnish-a-future",
+    contact: { label: "lkndawg@yahoo.com", href: "mailto:lkndawg@yahoo.com" },
+  },
+  {
+    id: "pantry",
+    title: "The Little Pantry",
+    term: "long",
+    interests: ["food"],
+    summary: "Provide non-perishable food and help fill the pantry daily.",
+    programHref: "/programs/the-little-pantry",
+    contact: { label: "marvinjmelton@bellsouth.net", href: "mailto:marvinjmelton@bellsouth.net" },
+  },
+  {
+    id: "prayer-shawl",
+    title: "Prayer Shawl Ministry",
+    term: "long",
+    interests: ["prayer"],
+    summary: "Monthly gathering in the library; home projects welcome.",
+    programHref: "/programs#prayer-shawl",
+    contact: { label: "shawnwyatteudy52@gmail.com", href: "mailto:shawnwyatteudy52@gmail.com" },
+  },
+  {
+    id: "sewing",
+    title: "Sewing Ladies",
+    term: "long",
+    interests: ["hands-on", "children"],
+    summary: "Mondays 9:00 a.m.–noon. Sew, measure, cut, or iron.",
+    programHref: "/programs#sewing-ladies",
+    contact: { label: "wandareynolds@gmail.com", href: "mailto:wandareynolds@gmail.com" },
+  },
+  {
+    id: "mentoring-rs",
+    title: "Rock Springs mentoring",
+    term: "long",
+    interests: ["mentoring", "children"],
+    summary: "Weekly mentor pairs with students.",
+    programHref: "/programs#school-mentoring",
+    contact: { label: "repkomary@gmail.com", href: "mailto:repkomary@gmail.com" },
+  },
+  {
+    id: "mentoring-asbury",
+    title: "Asbury Academy",
+    term: "long",
+    interests: ["mentoring", "children"],
+    summary: "Mentor, tutor, and teach job skills.",
+    programHref: "/programs#school-mentoring",
+    contact: {
+      label: "christinasuttontransition@gmail.com",
+      href: "mailto:christinasuttontransition@gmail.com",
+    },
+  },
+  {
+    id: "mentoring-battleground",
+    title: "Battleground Elementary reading",
+    term: "long",
+    interests: ["mentoring", "children"],
+    summary: "Increase reading levels for students below grade level.",
+    programHref: "/programs#school-mentoring",
+    contact: { label: "bobs709356@gmail.com", href: "mailto:bobs709356@gmail.com" },
+  },
+  {
+    id: "rake",
+    title: "Rake 'n Run",
+    term: "short",
+    interests: ["seasonal", "hands-on"],
+    summary: "Annual leaf cleanup with East Lincoln Christian Ministry.",
+    programHref: "/programs#rake-n-run",
+    signup: { label: "Signup form", href: rakeFormUrl },
+    contact: { label: "richjuliebenson@gmail.com", href: "mailto:richjuliebenson@gmail.com" },
+  },
+  {
+    id: "riti",
+    title: "Room in the Inn",
+    term: "short",
+    interests: ["homeless"],
+    summary: "Partner ministry—text RITI to 980-389-7674 to volunteer.",
+    programHref: "/programs#homeless",
+  },
+  {
+    id: "gal",
+    title: "Guardian ad Litem",
+    term: "long",
+    interests: ["foster", "mentoring"],
+    summary: "Court advocates for children.",
+    programHref: "/programs#foster",
+    contact: { label: "lfostvedt@yahoo.com", href: "mailto:lfostvedt@yahoo.com" },
+  },
+  {
+    id: "building",
+    title: "Building & Repair Team",
+    term: "short",
+    interests: ["hands-on"],
+    summary: "Handicap ramps, decks, and home repairs.",
+    programHref: "/programs#building-repair",
+    contact: { label: "wzm.fish@gmail.com", href: "mailto:wzm.fish@gmail.com" },
+  },
+  {
+    id: "meeting",
+    title: "Helping Hands monthly meeting",
+    term: "long",
+    interests: ["prayer"],
+    summary: "First Monday, 10:30 a.m.–12:00 p.m., Chapel.",
+    programHref: "/who-we-are#meeting",
+    contact: { label: hhEmail, href: `mailto:${hhEmail}` },
+  },
+  {
+    id: "lakewood",
+    title: "Lakewood TV sponsorship",
+    term: "long",
+    interests: ["prayer", "hands-on"],
+    summary: "Sponsor TV service for a resident room.",
+    programHref: "/programs#lakewood-tv",
+    contact: { label: hhEmail, href: `mailto:${hhEmail}` },
+  },
+  {
+    id: "cac",
+    title: "Child Advocacy Center",
+    term: "short",
+    interests: ["foster", "children"],
+    summary: "Fundraising events and donations for partner CAC.",
+    programHref: "/programs#foster",
+    contact: { label: "sgauthier@cac-lincolncounty.org", href: "mailto:sgauthier@cac-lincolncounty.org" },
+  },
+  {
+    id: "amys-house",
+    title: "Amy's House",
+    term: "long",
+    interests: ["foster"],
+    summary: "Partner—volunteer or donate via Amy's House.",
+    programHref: "/programs#amys",
+    signup: {
+      label: "Volunteer or donate",
+      href: "https://lincolncounty-cadv.org/how-you-can-help/",
+    },
+  },
+  {
+    id: "elcm",
+    title: "East Lincoln Christian Ministry",
+    term: "long",
+    interests: ["food", "hands-on"],
+    summary: "Partner—apply on-site at ELCM.",
+    programHref: "/programs#elcm",
+    contact: { label: "(704) 483-4415", href: "tel:+17044834415" },
+  },
+  {
+    id: "garmon",
+    title: "David Garmon fundraiser",
+    term: "short",
+    interests: ["seasonal"],
+    summary: "Support Helping Hands through the published donation form.",
+    signup: { label: "Support Helping Hands!", href: donateFormUrl },
+  },
+];

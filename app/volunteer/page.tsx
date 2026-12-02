@@ -1,6 +1,6 @@
 import { TextLink } from "@/components/button-link";
 import { Note } from "@/components/note";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { hhEmail, rakeFormUrl } from "@/lib/facts";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -13,13 +13,8 @@ export const metadata: Metadata = {
 
 export default function VolunteerPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Volunteer"
-        title="Give your time"
-        lede="You are invited to hear the many ways God is moving in this community and how you can help. If you are interested in a specific ministry, please speak with the ministry lead following the meeting."
-      />
-      <div className="mx-auto max-w-6xl [&>*]:max-w-3xl space-y-8 px-5 py-12">
+    <InteriorV2Page title="Volunteer" subtitle="You are invited to hear the many ways God is moving in this community and how you can help. If you are interested in a specific ministry, please speak with the ministry lead following the meeting.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl [&>*]:max-w-3xl space-y-8 px-5 py-12">
         <Note title="Start with a ministry lead">
           <p>
             Each ministry has its own way to help. Write{" "}
@@ -166,7 +161,7 @@ export default function VolunteerPage() {
           newsletter says service for all 13 TVs is $200 a month.
         </VolunteerRow>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }
 

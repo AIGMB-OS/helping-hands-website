@@ -1,25 +1,20 @@
 import { TextLink } from "@/components/button-link";
 import { RequestAssistanceForm } from "@/components/request-assistance-form";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { church } from "@/lib/facts";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-  title: "Get Help",
+  title: "Need Help?",
   description:
     "Food, clothing, furniture, and other community resources from Helping Hands and partner organizations.",
 };
 
 export default function GetHelpPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Get Help"
-        title="We're here to help"
-        lede="Food, children’s clothing, and furniture are available through Helping Hands. Start with the ministry that fits, use the contact listed there, or send a request at the bottom of this page."
-      />
-      <div className="mx-auto max-w-6xl [&>*]:max-w-3xl space-y-10 px-5 py-12">
+    <InteriorV2Page title="Need Help?" subtitle="Food, children's clothing, and furniture are available through Helping Hands. Start with the ministry that fits, use the contact listed there, or send a request at the bottom of this page.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl [&>*]:max-w-3xl space-y-10 px-5 py-12">
         <section id="food" aria-labelledby="food-heading" className="scroll-mt-28 space-y-8">
           <h2 id="food-heading" className="section-title">
             Food Assistance
@@ -374,7 +369,7 @@ export default function GetHelpPage() {
           </div>
         </section>
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }
 

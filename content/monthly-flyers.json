@@ -1,0 +1,32 @@
+{
+  "flyers": [
+    {
+      "title": "First Thursday Community Outreach",
+      "image": "/content/flyers/first-thursday.png",
+      "href": "/get-involved#first-thursday",
+      "displayStart": "2025-12-01",
+      "displayEnd": "2026-12-31"
+    },
+    {
+      "title": "Golf Tournament",
+      "image": "/content/flyers/golf-tournament.png",
+      "href": "/get-involved#golf",
+      "displayStart": "2025-12-01",
+      "displayEnd": "2026-12-31"
+    },
+    {
+      "title": "Foster Care Support",
+      "image": "/content/flyers/foster-care-support.png",
+      "href": "/what-we-do#foster-care",
+      "displayStart": "2025-12-01",
+      "displayEnd": "2026-12-31"
+    },
+    {
+      "title": "Volunteer Opportunities",
+      "image": "/content/flyers/volunteer-opportunities.png",
+      "href": "/get-involved#volunteer",
+      "displayStart": "2025-12-01",
+      "displayEnd": "2026-12-31"
+    }
+  ]
+}

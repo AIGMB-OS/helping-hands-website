@@ -21,17 +21,19 @@ export function LogoMark({
   }
 
   return (
-    {/* The logo is already a small CDN file. Skipping the image optimizer avoids a slow Render resize. */}
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img
-      src={logoUrl}
-      alt="Helping Hands"
-      width={670}
-      height={350}
-      className={className}
-      decoding="async"
-      fetchPriority={priority ? "high" : "auto"}
-      onError={() => setFailed(true)}
-    />
+    <>
+      {/* The logo is already a small CDN file. Skipping the image optimizer avoids a slow Render resize. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logoUrl}
+        alt="Helping Hands Community Service Group"
+        width={670}
+        height={350}
+        className={className}
+        decoding="async"
+        fetchPriority={priority ? "high" : "auto"}
+        onError={() => setFailed(true)}
+      />
+    </>
   );
 }

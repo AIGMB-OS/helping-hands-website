@@ -1,7 +1,7 @@
 import { ButtonLink, TextLink } from "@/components/button-link";
 import { HandUpSpotlight } from "@/components/hand-up-spotlight";
 import { ProgramBlock } from "@/components/program-block";
-import { PageIntro } from "@/components/page-intro";
+import { InteriorV2Page } from "@/components/hh-interior-v2/interior-v2-page";
 import { FittedPhoto } from "@/components/remote-image";
 import { donateFormUrl } from "@/lib/facts";
 import { programGroups, programs, supportProgram } from "@/lib/programs";
@@ -15,13 +15,8 @@ export const metadata: Metadata = {
 
 export default function ProgramsPage() {
   return (
-    <main>
-      <PageIntro
-        eyebrow="Programs"
-        title="Ministries, partners, and fundraisers"
-        lede="Each ministry includes its description, contact, schedule, and links. Partners are labeled."
-      />
-      <div className="mx-auto max-w-6xl px-5">
+    <InteriorV2Page title="Programs" subtitle="Each ministry includes its description, contact, schedule, and links. Partners are labeled.">
+<div className="hh-interior-v2-legacy-content mx-auto max-w-6xl px-5">
         <nav aria-label="Program groups" className="flex flex-wrap gap-2 py-6">
           {programGroups.map((group) => (
             <TextLink key={group.id} href={`#group-${group.id}`}>
@@ -69,6 +64,6 @@ export default function ProgramsPage() {
           </section>
         ))}
       </div>
-    </main>
+    </InteriorV2Page>
   );
 }
