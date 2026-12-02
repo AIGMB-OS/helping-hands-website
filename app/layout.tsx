@@ -1,4 +1,3 @@
-import { AskAggyEmbed } from "@/components/ask-aggy-embed";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader, SkipLink } from "@/components/site-header";
 import { introParagraphOne, logoUrl, orgFullName } from "@/lib/facts";
@@ -58,7 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <SiteFooter />
-        <AskAggyEmbed />
+        <script
+          src="https://askaggy.com/widget.js"
+          data-widget-id="afd_83496fc9-277e-45b4-85b9-071e5136bb7b"
+          defer
+        />
       </body>
     </html>
   );
