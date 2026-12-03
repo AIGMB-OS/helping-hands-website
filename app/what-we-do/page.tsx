@@ -66,6 +66,11 @@ function figureHref(program: Program, alt: string) {
   return primaryHref(program);
 }
 
+function liveHref(href: string) {
+  if (href === "https://www.theadvocate.us/") return "https://theadvocate.us/";
+  return href.split("+").join("%2B");
+}
+
 function WorkLink({
   href,
   className,
@@ -76,15 +81,16 @@ function WorkLink({
   children: ReactNode;
 }) {
   const external = href.startsWith("http://") || href.startsWith("https://");
+  const dest = external ? liveHref(href) : href;
   if (!external) {
     return (
-      <Link href={href} className={className}>
+      <Link href={dest} className={className}>
         {children}
       </Link>
     );
   }
   return (
-    <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+    <a href={dest} className={className} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   );
@@ -214,7 +220,7 @@ export default function WhatWeDoPage() {
             <ol className="hh-pdfs">
               {handUpArchive.map((issue) => (
                 <li key={issue.href}>
-                  <a href={issue.href} target="_blank" rel="noopener noreferrer">
+                  <a href={liveHref(issue.href)} target="_blank" rel="noopener noreferrer">
                     {issue.label}
                   </a>
                 </li>
