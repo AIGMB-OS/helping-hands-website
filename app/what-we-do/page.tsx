@@ -1,5 +1,5 @@
 import { handUpArchive, missionParagraph } from "@/lib/facts";
-import { programGroups, programs, type Program } from "@/lib/programs";
+import { programs, type Program } from "@/lib/programs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -11,21 +11,38 @@ export const metadata: Metadata = {
     "Programs, partner ministries, and community collaborations—each with published contacts and links.",
 };
 
-const localPage: Record<string, string> = {
-  "little-pantry": "/programs/the-little-pantry",
-  backpacks: "/programs/backpacks-for-kids",
-  asbury: "/programs/asbury-resource-center",
-  "furnish-a-future": "/programs/furnish-a-future",
-};
-
-const fosterCardHints = [
-  "foster care and adoption",
-  "The Advocate Mission",
-  "Fostering Grace",
-  "Child Advocacy Center",
-  "Orchard Home",
-  "Guardian ad Litem",
-];
+const partnerCards = [
+  {
+    name: "DSS",
+    src: "/images/partner-cards/dss.png",
+    hint: "foster care and adoption",
+  },
+  {
+    name: "The Advocate Mission",
+    src: "/images/partner-cards/advocate-mission.png",
+    hint: "The Advocate Mission",
+  },
+  {
+    name: "Fostering Grace",
+    src: "/images/partner-cards/fostering-grace.png",
+    hint: "Fostering Grace",
+  },
+  {
+    name: "Child Advocacy Center",
+    src: "/images/partner-cards/child-advocacy-center.png",
+    hint: "Child Advocacy Center",
+  },
+  {
+    name: "Sipes Orchard Home",
+    src: "/images/partner-cards/sipes-orchard-home.png",
+    hint: "Orchard Home",
+  },
+  {
+    name: "Guardian Ad Litem",
+    src: "/images/partner-cards/guardian-ad-litem.png",
+    hint: "Guardian ad Litem",
+  },
+] as const;
 
 function requireProgram(slug: string) {
   const program = programs.find((item) => item.slug === slug);
@@ -41,29 +58,6 @@ function pickLink(program: Program, hint: string) {
     [];
   const site = matches.find((link) => !link.label.includes("Facebook"));
   return (site ?? matches[0])?.href ?? `/programs#${program.slug}`;
-}
-
-function primaryHref(program: Program) {
-  if (localPage[program.slug]) return localPage[program.slug];
-  const site = program.links?.find((link) => {
-    if (!link.href.startsWith("http")) return false;
-    const label = link.label.toLowerCase();
-    if (label.includes("facebook")) return false;
-    if (link.href.toLowerCase().includes(".pdf")) return false;
-    if (label.includes("calendar") || label.includes("event")) return false;
-    return true;
-  });
-  return site?.href ?? `/programs#${program.slug}`;
-}
-
-function figureHref(program: Program, alt: string) {
-  if (program.slug === "homeless") {
-    if (alt === "Soul to Soul") return pickLink(program, "Soul to Soul");
-    if (alt === "Hesed House") return pickLink(program, "Hesed");
-    if (alt === "Journey of Hope") return pickLink(program, "Journey of Hope");
-    return `/programs#${program.slug}`;
-  }
-  return primaryHref(program);
 }
 
 function liveHref(href: string) {
@@ -100,12 +94,6 @@ export default function WhatWeDoPage() {
   const foster = requireProgram("foster");
   const fosterCareHref = pickLink(foster, "foster care and adoption");
   const heroLede = `${missionParagraph.split(". ")[0]}.`;
-  const groupName = new Map(programGroups.map((group) => [group.id, group.title]));
-  const fosterCards = (foster.figures ?? []).map((figure, index) => ({
-    ...figure,
-    href: pickLink(foster, fosterCardHints[index] ?? figure.alt),
-  }));
-  const moreMinistries = programs.filter((program) => program.slug !== "foster");
 
   return (
     <main className="hh-work">
@@ -113,7 +101,7 @@ export default function WhatWeDoPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="hh-hero-photo"
-          src={foster.image}
+          src="/images/family-hands.png"
           alt="Hands holding paper cutouts of a family"
           fetchPriority="high"
         />
@@ -163,7 +151,7 @@ export default function WhatWeDoPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="hh-banner"
-            src={foster.detailImage}
+            src="/images/foster-family-ministry.png"
             alt="Foster Family Ministry"
           />
         </section>
@@ -177,43 +165,20 @@ export default function WhatWeDoPage() {
             <p>Click on a program below to learn more about how we serve our community.</p>
           </div>
           <div className="hh-cards">
-            {fosterCards.map((card) => (
-              <WorkLink key={card.src} href={card.href}>
+            {partnerCards.map((card) => (
+              <WorkLink key={card.src} href={pickLink(foster, card.hint)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={card.src} alt={card.alt} />
+                <img src={card.src} alt={card.name} />
               </WorkLink>
             ))}
           </div>
         </section>
 
-        {moreMinistries.map((program) => (
-          <section key={program.slug} className="hh-section" id={program.slug} aria-labelledby={`${program.slug}-title`}>
-            <div className="hh-feature">
-              <div className="hh-feature-copy">
-                <p className="hh-kicker">{groupName.get(program.group)}</p>
-                <h2 id={`${program.slug}-title`}>{program.name}</h2>
-                <p>{program.sentence}</p>
-                <WorkLink className="hh-btn" href={primaryHref(program)}>
-                  Learn More →
-                </WorkLink>
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hh-banner" src={program.detailImage} alt={program.name} />
-            </div>
-            {program.figures && program.figures.length > 0 ? (
-              <div className="hh-cards hh-cards-after">
-                {program.figures.map((figure) => (
-                  <WorkLink key={figure.src} href={figureHref(program, figure.alt)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={figure.src} alt={figure.alt} />
-                  </WorkLink>
-                ))}
-              </div>
-            ) : null}
-          </section>
-        ))}
-
-        <section className="hh-section hh-archive" id="hand-up-list" aria-labelledby="hh-archive-title">
+        <section
+          className="hh-section hh-archive"
+          id="hand-up-list"
+          aria-labelledby="hh-archive-title"
+        >
           <div>
             <p className="hh-kicker">Resources</p>
             <h2 id="hh-archive-title">The Hand Up Archive</h2>
