@@ -62,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           data-widget-id="afd_83496fc9-277e-45b4-85b9-071e5136bb7b"
           defer
         />
+        <script src="https://askaggy.com/website-editor.js" defer />
       </body>
     </html>
   );
